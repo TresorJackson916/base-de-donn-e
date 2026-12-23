@@ -1,0 +1,63 @@
+PROMPT UTILISE POUR GENERER LE FICHIER 2_insertion.sql
+
+Rôle :
+Tu es un expert en bases de données relationnelles et en SQL MySQL 8.0. Tu dois générer des données fictives, réalistes et cohérentes pour une plateforme de compétitions CTF (Capture The Flag).
+
+Contexte :
+La base de données s'appelle CTF. Elle permet de gérer les participants, les joueurs, les organisateurs, les équipes, les événements, les domaines de cybersécurité, les épreuves, les indices, les inscriptions, les soumissions de flags, les validations, les disqualifications et le déblocage des indices.
+
+Structure à respecter :
+1. Participant(id_participant, p_pseudo, p_email, p_mot_de_passe_hash, p_date_inscription)
+2. Organisateur(id_participant)
+3. Equipe(id_equipe, e_nomEquipe, e_date_creation, e_capitaine)
+4. Joueur(id_participant, id_equipe)
+5. Domaine(id_domaine, d_nom_domaine)
+6. Evenement(id_evenement, e_nom, e_description, e_date_debut, e_date_fin, e_heure_debut, e_heure_fin, id_organisateur)
+7. Epreuve(id_epreuve, e_titre, e_enonce, e_difficulte, e_nombrepoints, e_flaghash, id_evenement, id_organisateur, id_domaine)
+8. Indice(id_indice, i_texte, i_coutpoints, id_epreuve)
+9. s_inscrit(id_equipe, id_evenement, date_inscription, score_total, date_score)
+10. Soumet(id_participant, id_epreuve, s_date, s_heure, s_flag_propose, s_resultat)
+11. Valide(id_equipe, id_epreuve, date_validation)
+12. Disqualifie(id_disqualification, id_participant, id_equipe, d_motif, date_disqualification)
+13. Debloque(id_equipe, id_indice, date_debloquage)
+
+Quantité demandée :
+- 36 participants : 4 organisateurs et 32 joueurs.
+- 8 équipes comprenant chacune 4 joueurs.
+- 8 domaines de cybersécurité.
+- 5 événements.
+- 25 épreuves réparties entre les événements et les domaines.
+- 50 indices, avec 2 indices par épreuve.
+- 40 inscriptions d'équipes aux événements.
+- Au moins 90 tentatives de soumission.
+- Plusieurs validations, quelques disqualifications et plusieurs déblocages d'indices.
+
+Contraintes d'intégrité :
+- Chaque identifiant doit être unique.
+- Chaque organisateur et chaque joueur doit d'abord exister dans Participant.
+- Chaque capitaine doit être un participant existant.
+- Chaque joueur doit appartenir à une équipe existante.
+- Chaque événement doit référencer un organisateur existant.
+- Chaque épreuve doit référencer un événement, un organisateur et un domaine existants.
+- Chaque indice doit référencer une épreuve existante.
+- Les inscriptions, soumissions, validations, disqualifications et déblocages doivent référencer des lignes existantes.
+- Respecter les clés primaires simples et composées du MPD.
+- Les dates doivent être au format AAAA-MM-JJ et les heures au format HH:MM:SS.
+- Les nombres de points et coûts d'indices doivent être positifs ou nuls.
+- Les pseudos et adresses e-mail doivent être uniques.
+- Utiliser des données fictives, sans données personnelles réelles.
+- Les mots de passe et flags stockés sous forme de hash doivent être représentés par des chaînes hexadécimales plausibles.
+
+Format de sortie :
+- Produire uniquement du SQL compatible avec MySQL 8.0.
+- Utiliser USE CTF; au début.
+- Utiliser des INSERT INTO avec les noms exacts des tables et colonnes.
+- Insérer les données dans l'ordre qui respecte les dépendances des clés étrangères.
+- Ne pas créer de nouvelles tables et ne pas modifier la structure du MPD.
+- Ne pas utiliser de commandes de suppression.
+- Regrouper plusieurs lignes dans un même INSERT lorsque cela est possible.
+- Ajouter des commentaires SQL pour identifier les sections.
+- Vérifier la cohérence des identifiants étrangers et des clés primaires avant de produire le résultat.
+
+Résultat attendu :
+Un fichier nommé 2_insertion.sql qui peut être exécuté après 1_creation.sql sans erreur de clé étrangère ni de contrainte d'unicité.
