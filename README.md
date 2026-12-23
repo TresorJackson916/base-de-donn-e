@@ -55,8 +55,120 @@ Les informations sont réparties entre les différentes entités afin d'éviter 
 
 Les identifiants permettent de distinguer chaque élément et les associations permettent de représenter les liens entre les différentes données.
 
-## 6. Conclusion
+## # MLD – Base de données CTF
 
-Ce MCD constitue la première étape de conception de la base de données de la plateforme CTF.
+## 1. Présentation
 
-Il permet de représenter les principales fonctionnalités demandées dans le sujet et servira de base pour les prochaines étapes du projet, notamment la création du modèle logique et l'implémentation de la base de données en SQL.
+Ce document présente le Modèle Logique de Données (MLD) de notre plateforme **CTF (Capture The Flag)**.
+
+Le MLD est obtenu à partir du Modèle Conceptuel de Données (MCD). Il permet de représenter les différentes tables de la base de données, leurs attributs ainsi que les relations entre elles.
+
+## 2. Modèle Logique de Données
+
+### PARTICIPANT
+- **id_participant** (PK)
+- p_pseudo
+- p_email
+- p_mot_de_passe_hash
+- p_date_inscription
+
+### ORGANISATEUR
+- **id_participant** (PK, FK → PARTICIPANT.id_participant)
+
+### EQUIPE
+- **id_equipe** (PK)
+- e_nomEquipe
+- e_date_creation
+- e_capitaine (FK → PARTICIPANT.id_participant)
+
+### JOUEUR
+- **id_participant** (PK, FK → PARTICIPANT.id_participant)
+- id_equipe (FK → EQUIPE.id_equipe)
+
+### DOMAINE
+- **id_domaine** (PK)
+- d_nom_domaine
+
+### EVENEMENT
+- **id_evenement** (PK)
+- e_nom
+- e_description
+- e_date_debut
+- e_date_fin
+- e_heure_debut
+- e_heure_fin
+- id_organisateur (FK → ORGANISATEUR.id_participant)
+
+### EPREUVE
+- **id_epreuve** (PK)
+- e_titre
+- e_enonce
+- e_difficulte
+- e_nombrepoints
+- e_flaghash
+- id_evenement (FK → EVENEMENT.id_evenement)
+- id_organisateur (FK → ORGANISATEUR.id_participant)
+- id_domaine (FK → DOMAINE.id_domaine)
+
+### INDICE
+- **id_indice** (PK)
+- i_texte
+- i_coutpoints
+- id_epreuve (FK → EPREUVE.id_epreuve)
+
+### S_INSCRIT
+- **id_equipe** (PK, FK → EQUIPE.id_equipe)
+- **id_evenement** (PK, FK → EVENEMENT.id_evenement)
+- date_inscription
+- score_total
+- date_score
+
+### SOUMET
+- **id_participant** (PK, FK → JOUEUR.id_participant)
+- **id_epreuve** (PK, FK → EPREUVE.id_epreuve)
+- **s_date** (PK)
+- **s_heure** (PK)
+- s_flag_propose
+- s_resultat
+
+### VALIDE
+- **id_equipe** (PK, FK → EQUIPE.id_equipe)
+- **id_epreuve** (PK, FK → EPREUVE.id_epreuve)
+- date_validation
+
+### DISQUALIFIE
+- **id_disqualification** (PK)
+- id_participant (FK → JOUEUR.id_participant)
+- id_equipe (FK → EQUIPE.id_equipe)
+- d_motif
+- date_disqualification
+
+### DEBLOQUE
+- **id_equipe** (PK, FK → EQUIPE.id_equipe)
+- **id_indice** (PK, FK → INDICE.id_indice)
+- date_debloquage
+
+## 3. Légende
+
+- **PK (Primary Key)** : clé primaire permettant d'identifier chaque enregistrement de manière unique.
+- **FK (Foreign Key)** : clé étrangère permettant d'établir une relation entre deux tables.
+- **PK, FK** : attribut qui joue à la fois le rôle de clé primaire et de clé étrangère.
+
+## 4. Description générale
+
+La base de données est composée de 13 tables :
+
+- **PARTICIPANT** centralise les informations des utilisateurs de la plateforme.
+- **ORGANISATEUR** et **JOUEUR** représentent les différents rôles des participants.
+- **EQUIPE** permet de regrouper les joueurs.
+- **DOMAINE** classe les épreuves selon leur spécialité.
+- **EVENEMENT** contient les informations relatives aux compétitions CTF.
+- **EPREUVE** représente les défis proposés pendant les événements.
+- **INDICE** contient les aides disponibles pour résoudre les épreuves.
+- **S_INSCRIT** gère l'inscription des équipes aux événements.
+- **SOUMET** conserve les tentatives de soumission des joueurs.
+- **VALIDE** enregistre les épreuves réussies par les équipes.
+- **DISQUALIFIE** conserve les informations relatives aux disqualifications.
+- **DEBLOQUE** enregistre les indices débloqués par les équipes.
+
+Ce MLD constitue la structure logique de notre base de données et sert de référence pour la création des tables dans MySQL.
